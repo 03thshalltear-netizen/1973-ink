@@ -96,7 +96,9 @@ import {
   FaFistRaised,
   FaFireAlt,
   FaSwatchbook,
-  FaDrawPolygon
+  FaDrawPolygon,
+  FaExpand,
+  FaCalculator,
 } from 'react-icons/fa';
 
 // Tạo alias cho các icon trùng tên
@@ -214,6 +216,9 @@ const icons = {
   sword: FaFistRaised,
   flower: FaSeedling,
   mandala: FaSwatchbook,
+  expand: FaExpand,
+  calculator: FaCalculator,
+  times: FaTimes,
   
   // Utility
   lightbulb: FaRegLightbulb,

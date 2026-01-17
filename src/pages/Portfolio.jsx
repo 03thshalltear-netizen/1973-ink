@@ -1,6 +1,7 @@
 import React, { useState, useMemo, lazy, Suspense, useCallback } from 'react';
 import Button from '../components/ui/Button';
 import Icon from '../components/ui/Icon';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
 import { 
   FaAnchor,
   FaDragon,
@@ -20,6 +21,7 @@ const PinterestSearchBox = lazy(() => import('../components/portfolio/PinterestS
 const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [imageErrors, setImageErrors] = useState({});
+  const [imageLoadStates, setImageLoadStates] = useState({});
 
   // Optimized image URLs với Unsplash (free, no attribution required)
   const styleImages = useMemo(() => ({
@@ -259,29 +261,29 @@ const Portfolio = () => {
                 >
                   {/* Image Section với lazy loading */}
                   <div className="relative h-48 md:h-56 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
-                    {!hasImageError ? (
+                    {/* Loading overlay */}
+                      {!imageLoadStates[style.id] && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                          <LoadingSpinner size="md" variant="gray" />
+                        </div>
+                      )}
+                      
                       <img
                         src={styleImages[style.id]}
                         alt={style.name}
                         className={`w-full h-full object-cover transition-transform duration-500 hover:scale-110 ${
-                          style.id === 'blackwork' ? 'brightness-90' : ''
-                        }`}
+                          !imageLoadStates[style.id] ? 'opacity-0' : 'opacity-100'
+                        } ${style.id === 'blackwork' ? 'brightness-90' : ''}`}
                         loading="lazy"
                         decoding="async"
-                        onError={() => handleImageError(style.id)}
+                        onLoad={() => setImageLoadStates(prev => ({ ...prev, [style.id]: true }))}
+                        onError={() => {
+                          setImageLoadStates(prev => ({ ...prev, [style.id]: true }));
+                          handleImageError(style.id);
+                        }}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                         srcSet={`${styleImages[style.id]}&w=400 400w, ${styleImages[style.id]}&w=800 800w`}
                       />
-                    ) : (
-                      <div className={`w-full h-full flex items-center justify-center ${styleColors[style.id]}`}>
-                        <div className="text-center p-4">
-                          <div className="mb-3 flex justify-center">
-                            <StyleIcon className="w-16 h-16 text-gray-600" />
-                          </div>
-                          <span className="font-bold text-gray-800 text-lg">{style.name.split(' ')[0]}</span>
-                        </div>
-                      </div>
-                    )}
                     
                     {/* Style badge */}
                     <div className="absolute top-3 left-3">
@@ -405,12 +407,8 @@ const Portfolio = () => {
           <div className="max-w-2xl mx-auto">
             <Suspense fallback={
               <div className="bg-white rounded-xl p-8 text-center shadow-sm">
-                <div className="animate-pulse">
-                  <div className="h-4 bg-gray-200 rounded w-1/3 mx-auto mb-4"></div>
-                  <div className="h-10 bg-gray-200 rounded mb-3"></div>
-                  <div className="h-10 bg-gray-200 rounded mb-6"></div>
-                  <div className="h-10 bg-gray-200 rounded"></div>
-                </div>
+                <LoadingSpinner size="lg" variant="accent" />
+                <p className="mt-4 text-gray-600">Đang tải công cụ tìm kiếm...</p>
               </div>
             }>
               <PinterestSearchBox />

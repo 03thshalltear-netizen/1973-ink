@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Button from '../components/ui/Button';
 import Icon from '../components/ui/Icon';
 import { aftercareSteps } from '../data/mockData';
+import Tabs, { TabPanel } from '../components/ui/Tabs';
 
 const Aftercare = () => {
   const [activeTab, setActiveTab] = useState('steps');
@@ -64,57 +65,24 @@ const Aftercare = () => {
       {/* Tabs Navigation */}
       <section className="section-spacing bg-white">
         <div className="container-responsive">
-          <div className="flex flex-wrap gap-2 mb-8 border-b">
-            <button
-              onClick={() => setActiveTab('steps')}
-              className={`px-4 py-3 font-medium border-b-2 transition-colors ${
-                activeTab === 'steps'
-                  ? 'border-[#dc2626] text-[#dc2626]'
-                  : 'border-transparent text-gray-600 hover:text-[#1a1a1a]'
-              }`}
-            >
-              <Icon name="check" className="inline mr-2" />
-              6 Bước Chăm Sóc
-            </button>
-            <button
-              onClick={() => setActiveTab('warnings')}
-              className={`px-4 py-3 font-medium border-b-2 transition-colors ${
-                activeTab === 'warnings'
-                  ? 'border-[#dc2626] text-[#dc2626]'
-                  : 'border-transparent text-gray-600 hover:text-[#1a1a1a]'
-              }`}
-            >
-              <Icon name="warning" className="inline mr-2" />
-              Lưu Ý Quan Trọng
-            </button>
-            <button
-              onClick={() => setActiveTab('products')}
-              className={`px-4 py-3 font-medium border-b-2 transition-colors ${
-                activeTab === 'products'
-                  ? 'border-[#dc2626] text-[#dc2626]'
-                  : 'border-transparent text-gray-600 hover:text-[#1a1a1a]'
-              }`}
-            >
-              <Icon name="shield" className="inline mr-2" />
-              Sản Phẩm Cần Dùng
-            </button>
-            <button
-              onClick={() => setActiveTab('timeline')}
-              className={`px-4 py-3 font-medium border-b-2 transition-colors ${
-                activeTab === 'timeline'
-                  ? 'border-[#dc2626] text-[#dc2626]'
-                  : 'border-transparent text-gray-600 hover:text-[#1a1a1a]'
-              }`}
-            >
-              <Icon name="clock" className="inline mr-2" />
-              Timeline Phục Hồi
-            </button>
-          </div>
+          <Tabs
+              tabs={[
+                { id: 'steps', label: '6 Bước Chăm Sóc', icon: 'check' },
+                { id: 'warnings', label: 'Lưu Ý Quan Trọng', icon: 'warning' },
+                { id: 'products', label: 'Sản Phẩm Cần Dùng', icon: 'shield' },
+                { id: 'timeline', label: 'Timeline Phục Hồi', icon: 'clock' },
+              ]}
+              activeTab={activeTab}
+              onChange={setActiveTab}
+              variant="underlined"
+              fullWidth
+              className="mb-8"
+            />
 
           {/* Tab Content */}
           <div className="min-h-[400px]">
-            {activeTab === 'steps' && (
-              <div className="space-y-8">
+                <TabPanel tabId="steps" activeTab={activeTab}>
+                  <div className="space-y-8">
                 <h2 className="text-2xl font-bold text-[#1a1a1a] mb-6">
                   6 Bước Chăm Sóc Cơ Bản
                 </h2>
@@ -146,9 +114,9 @@ const Aftercare = () => {
                   ))}
                 </div>
               </div>
-            )}
+              </TabPanel>
 
-            {activeTab === 'warnings' && (
+            <TabPanel tabId="warnings" activeTab={activeTab}>
               <div className="space-y-8">
                 <h2 className="text-2xl font-bold text-[#1a1a1a] mb-6">
                   Những Điều Cần Tránh
@@ -189,10 +157,10 @@ const Aftercare = () => {
                   ))}
                 </div>
               </div>
-            )}
+            </TabPanel>
 
-            {activeTab === 'products' && (
-              <div className="space-y-8">
+            <TabPanel tabId="products" activeTab={activeTab}>
+                <div className="space-y-8">
                 <h2 className="text-2xl font-bold text-[#1a1a1a] mb-6">
                   Sản Phẩm Chăm Sóc Được Khuyên Dùng
                 </h2>
@@ -236,9 +204,9 @@ const Aftercare = () => {
                   </div>
                 </div>
               </div>
-            )}
+            </TabPanel>
 
-            {activeTab === 'timeline' && (
+            <TabPanel tabId="timeline" activeTab={activeTab}>
               <div className="space-y-8">
                 <h2 className="text-2xl font-bold text-[#1a1a1a] mb-6">
                   Timeline Phục Hồi
@@ -320,7 +288,7 @@ const Aftercare = () => {
                   </div>
                 </div>
               </div>
-            )}
+            </TabPanel>
           </div>
         </div>
       </section>

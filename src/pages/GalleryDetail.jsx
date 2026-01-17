@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import Icon from '../components/ui/Icon';
 import { galleryItems, tattooStyles } from '../data/mockData';
+import Modal from '../components/ui/Modal';
 
 const GalleryDetail = () => {
   const { id } = useParams();
@@ -285,51 +286,50 @@ const GalleryDetail = () => {
       </section>
 
       {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center">
-          <div className="relative w-full h-full flex items-center justify-center p-4">
-            {/* Close Button */}
-            <button
-              onClick={() => setLightboxOpen(false)}
-              className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors"
-            >
-              <Icon name="close" size="lg" />
-            </button>
+          <Modal
+            isOpen={lightboxOpen}
+            onClose={() => setLightboxOpen(false)}
+            size="full"
+            showCloseButton={true}
+            closeOnEsc={true}
+            closeOnOverlayClick={true}
+            overlayClassName="bg-black/90"
+            className="bg-transparent shadow-none border-0"
+          >
+            <div className="relative w-full h-full flex items-center justify-center p-4">
+              {/* Navigation Buttons */}
+              <button
+                onClick={handlePrevImage}
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 transition-colors"
+              >
+                <Icon name="chevronRight" className="rotate-180" size="xl" />
+              </button>
+              
+              <button
+                onClick={handleNextImage}
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 transition-colors"
+              >
+                <Icon name="chevronRight" size="xl" />
+              </button>
 
-            {/* Navigation Buttons */}
-            <button
-              onClick={handlePrevImage}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 transition-colors"
-            >
-              <Icon name="chevronRight" className="rotate-180" size="xl" />
-            </button>
-            
-            <button
-              onClick={handleNextImage}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 transition-colors"
-            >
-              <Icon name="chevronRight" size="xl" />
-            </button>
+              {/* Image */}
+              <img
+                src={galleryItems[currentImageIndex].image}
+                alt={galleryItems[currentImageIndex].title}
+                className="max-w-full max-h-full object-contain"
+              />
 
-            {/* Image */}
-            <img
-              src={galleryItems[currentImageIndex].image}
-              alt={galleryItems[currentImageIndex].title}
-              className="max-w-full max-h-full object-contain"
-            />
-
-            {/* Image Info */}
-            <div className="absolute bottom-4 left-0 right-0 text-center text-white">
-              <p className="text-lg font-medium">
-                {galleryItems[currentImageIndex].title}
-              </p>
-              <p className="text-sm text-gray-300">
-                {currentImageIndex + 1} / {galleryItems.length}
-              </p>
+              {/* Image Info */}
+              <div className="absolute bottom-4 left-0 right-0 text-center text-white">
+                <p className="text-lg font-medium">
+                  {galleryItems[currentImageIndex].title}
+                </p>
+                <p className="text-sm text-gray-300">
+                  {currentImageIndex + 1} / {galleryItems.length}
+                </p>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </Modal>
 
       {/* CTA Section */}
       <section className="section-spacing bg-gray-50">

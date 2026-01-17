@@ -1,13 +1,13 @@
-# .gitignore
-node_modules/
-dist/
+# Python
+__pycache__/
+*.pyc
 .env
-.env.local
-.env.development
-.env.production
-*.log
-.DS_Store
+venv/
+
+# Node.js
+node_modules/
+.env
+
+# IDE
 .vscode/
 .idea/
-coverage/
-*.tmp

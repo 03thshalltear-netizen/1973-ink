@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import WhatsAppFloat from './components/layout/WhatsAppFloat';
+import ErrorBoundary from './components/ui/ErrorBoundary';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import Artist from './pages/Artist';
@@ -105,6 +106,7 @@ const NotFound = () => (
 
 function App() {
   return (
+    <ErrorBoundary>
     <Router>
       <div className="min-h-screen flex flex-col">
         <Header />
@@ -163,6 +165,7 @@ function App() {
         />
       </div>
     </Router>
+    </ErrorBoundary>
   );
 }
 

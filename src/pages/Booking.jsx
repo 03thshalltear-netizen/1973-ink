@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import Button from '../components/ui/Button';
 import Icon from '../components/ui/Icon';
 import { tattooStyles, pricingData } from '../data/mockData';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
 
 const Booking = () => {
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -24,9 +26,16 @@ const Booking = () => {
   const nextStep = () => setStep(prev => Math.min(prev + 1, 4));
   const prevStep = () => setStep(prev => Math.max(prev - 1, 1));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
     alert('Đặt lịch thành công! Chúng tôi sẽ liên hệ xác nhận trong vòng 24 giờ.');
+    
+    // Reset form
     setFormData({
       name: '',
       phone: '',
@@ -38,6 +47,7 @@ const Booking = () => {
       placement: ''
     });
     setStep(1);
+    setIsSubmitting(false);
   };
 
   const renderStep = () => {
@@ -447,13 +457,16 @@ const Booking = () => {
                   </Button>
                 ) : (
                   <Button
-                    type="submit"
-                    variant="accent"
-                    icon="check"
-                    iconPosition="right"
-                  >
-                    Xác nhận đặt lịch
-                  </Button>
+                  type="submit"
+                  variant="accent"
+                  icon={isSubmitting ? null : "check"}
+                  iconPosition="right"
+                  isLoading={isSubmitting}
+                  loadingComponent={<LoadingSpinner size="sm" variant="white" />}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Đang xử lý...' : 'Xác nhận đặt lịch'}
+                </Button>
                 )}
               </div>
             </form>

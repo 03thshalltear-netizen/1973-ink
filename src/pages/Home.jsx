@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import Icon from '../components/ui/Icon';
+import ContactCard from '../components/shared/ContactCard';
+import WorkingHours from '../components/shared/WorkingHours';
 
 // We'll create these components next
 // import Testimonials from '../components/shared/Testimonials';
@@ -354,112 +356,37 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Location & Contact - Updated */}
-      <section className="section-spacing bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white">
+     <section className="section-spacing bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white">
         <div className="container-responsive">
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-2">
               {/* Contact Info */}
               <div className="p-8 lg:p-12">
-                <h2 className="text-3xl font-bold mb-6">
-                  Đến thăm studio của chúng tôi
-                </h2>
-                
-                <div className="space-y-6">
+                <ContactCard 
+                  title="Đến thăm studio của chúng tôi"
+                  variant="dark"
+                  showActionButtons={true}
+                />
+              </div>
+              
+              {/* Map & Working Hours */}
+              <div className="bg-gradient-to-br from-gray-900 to-black p-8 lg:p-12">
+                <div className="h-full flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
-                        <Icon name="location" />
+                    <div className="text-center mb-8">
+                      <div className="w-20 h-20 bg-gradient-to-br from-[#dc2626] to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <Icon name="map" size="2xl" />
                       </div>
-                      <h3 className="text-xl font-semibold">Địa chỉ studio</h3>
-                    </div>
-                    <address className="text-gray-300 pl-15 not-italic text-lg">
-                      467, TL825, Ấp Bình Tiền 2<br />
-                      Xã Đức Hòa, Tỉnh Tây Ninh
-                    </address>
-                  </div>
-                  
-                  <div>
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
-                        <Icon name="phone" />
-                      </div>
-                      <h3 className="text-xl font-semibold">Liên hệ đặt lịch</h3>
-                    </div>
-                    <a 
-                      href="tel:0983832373" 
-                      className="text-2xl font-bold hover:text-[#dc2626] transition-colors block mb-2 pl-15"
-                    >
-                      0983 83 23 73 (Zalo)
-                    </a>
-                    <p className="text-gray-400 pl-15">
-                      Gọi hoặc nhắn tin để được tư vấn miễn phí
-                    </p>
-                  </div>
-                  
-                  <div>
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
-                        <Icon name="clock" />
-                      </div>
-                      <h3 className="text-xl font-semibold">Giờ làm việc</h3>
-                    </div>
-                    <ul className="space-y-3 text-gray-300 pl-15">
-                      <li className="flex justify-between items-center">
-                        <span>Thứ 2 - Thứ 7:</span>
-                        <span className="font-semibold text-white">9:00 - 19:00</span>
-                      </li>
-                      <li className="flex justify-between items-center">
-                        <span>Chủ nhật:</span>
-                        <span className="font-semibold text-[#dc2626]">Theo lịch hẹn</span>
-                      </li>
-                    </ul>
-                  </div>
-                  
-                  <div className="pt-6">
-                    <div className="flex flex-wrap gap-3">
-                      <Button 
-                        as={Link}
-                        to="/contact"
-                        variant="accent"
-                        icon="map"
-                      >
-                        Xem bản đồ chỉ đường
-                      </Button>
+                      <h3 className="text-2xl font-bold mb-4">
+                        Dễ dàng tìm đường
+                      </h3>
+                      <p className="text-gray-300 mb-8 max-w-md mx-auto">
+                        Studio nằm ngay trục đường chính, dễ dàng di chuyển từ các khu vực lân cận
+                      </p>
+                      
                       <Button 
                         as="a"
                         href="https://maps.app.goo.gl/?link=467-TL825-Ap-Binh-Tien-2"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="secondary"
-                        className="bg-white/10 hover:bg-white/20 border-white/20"
-                        icon="externalLink"
-                      >
-                        Mở Google Maps
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Map & Social */}
-              <div className="bg-gradient-to-br from-gray-900 to-black p-8 lg:p-12">
-                <div className="h-full flex flex-col justify-between">
-                  <div className="text-center">
-                    <div className="w-20 h-20 bg-gradient-to-br from-[#dc2626] to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Icon name="map" size="2xl" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">
-                      Dễ dàng tìm đường
-                    </h3>
-                    <p className="text-gray-300 mb-8 max-w-md mx-auto">
-                      Studio nằm ngay trục đường chính, dễ dàng di chuyển từ các khu vực lân cận
-                    </p>
-                    
-                    <div className="flex flex-wrap justify-center gap-4">
-                      <Button 
-                        as="a"
-                        href="https://goo.gl/maps/example"
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="accent"
@@ -469,6 +396,12 @@ const Home = () => {
                         Chỉ đường với Google Maps
                       </Button>
                     </div>
+                    
+                    <WorkingHours 
+                      variant="dark"
+                      title="Thời gian đón tiếp khách"
+                      showIcon={false}
+                    />
                   </div>
                   
                   {/* Social Proof */}
